@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday Deal Finder — 42 real deals, checked 28 Nov 2026</title>
+<meta name="description" content="A Black Friday and Cyber Monday deal finder with 42 real deals from Amazon, Best Buy, Walmart, Target and more — each with sale price, usual price, discount, deal signal and check time.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">BLACK FRIDAY · 27 NOV — CYBER MONDAY · 30 NOV 2026</p>
+  <h1>Black Friday Deal Finder</h1>
+  <p class="tagline">Real deals, checked today — not red stickers on ordinary prices. Every deal below shows its store, sale price, usual price, discount, an honest deal signal, and when its price was checked.</p>
+  <div class="stats">
+    <div class="stat"><strong id="statDeals">42</strong><span>deals listed</span></div>
+    <div class="stat"><strong id="statNewLow">–</strong><span>new lows</span></div>
+    <div class="stat"><strong id="statSaved">–</strong><span>total saving if you bought one of each</span></div>
+    <div class="stat"><strong id="statBest">–</strong><span>biggest discount · <em id="statBestName"></em></span></div>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search and filters">
+    <input id="searchBox" type="search" placeholder="Search a product, store or category… e.g. AirPods" aria-label="Search deals">
+    <div id="catChips" class="chips" aria-label="Categories"></div>
+    <div class="selects">
+      <label>Store <select id="storeFilter"></select></label>
+      <label>Discount <select id="discountFilter"></select></label>
+      <label>Deal signal <select id="signalFilter"></select></label>
+      <label>Sort by <select id="sortSelect"></select></label>
+      <button id="resetBtn" type="button">Reset filters</button>
+    </div>
+    <p id="countLine" class="count" aria-live="polite"></p>
+  </section>
+
+  <section class="legend" aria-label="What the deal signals mean">
+    <strong>Deal signals:</strong>
+    <span><i class="badge badge-new-low">NEW LOW</i> lowest price ever reported for this product</span>
+    <span><i class="badge badge-strong-price">STRONG PRICE</i> a genuinely deep cut, well below its usual price</span>
+    <span><i class="badge badge-routine-sale">ROUTINE SALE</i> a real cut, but small or seen often before</span>
+    <span><i class="badge badge-inflated">INFLATED</i> the “usual” price looks raised to make the cut look bigger</span>
+  </section>
+
+  <p id="resultCount" hidden>42</p>
+  <div id="dealGrid" class="grid"></div>
+  <div id="emptyBox" class="empty" hidden>
+    <h2>No deals match those filters</h2>
+    <p>Try a different search word, or press “Reset filters”.</p>
+  </div>
+
+  <section class="how">
+    <h2>How prices were checked</h2>
+    <p id="checkedNote"></p>
+    <p>Each card names the deals source that reported the price (for example CNN Underscored, 9to5Toys, DealNews or the store's own Black Friday release) and the store that sells it. The “View at …” button opens that store. The discount on every card is computed from the two prices shown, so the maths always adds up. No deal here was invented: if a price could not be verified in a source naming its store, it was left out. One signal — INFLATED — is unused this year because none of the 42 verified deals showed a raised “usual” price; it stays in the filter so a shopper can check for it.</p>
+    <p>Sale windows: Amazon Black Friday Week 19–30 Nov · Best Buy 19–28 Nov · Walmart 23–29 Nov · Target 22–29 Nov · Cyber Monday 30 Nov 2026. Prices change fast and stock runs out — confirm the price at the store before you buy.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Black Friday Deal Finder — built for the make.fun Black Friday deal finder bounty. All prices in US dollars. This site loads nothing from the network: every deal, style and script is a local file.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
